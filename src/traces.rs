@@ -162,7 +162,10 @@ mod tests {
 
     #[test]
     fn only_shortcuts_to_the_shredded_path_are_removed() {
-        let d = std::env::temp_dir().join(format!("eraseium-recent-o'brien-{}", std::process::id())); // ' tests the quoting
+        // long form: a TEMP like C:\Users\RUNNER~1 (CI) differs from the long path the shortcut stores
+        let tmp = std::fs::canonicalize(std::env::temp_dir()).unwrap();
+        let tmp = PathBuf::from(tmp.to_string_lossy().trim_start_matches(r"\\?\"));
+        let d = tmp.join(format!("eraseium-recent-o'brien-{}", std::process::id())); // ' tests the quoting
         let _ = std::fs::remove_dir_all(&d);
         let (recent, mine, other) = (d.join("Recent"), d.join("mine"), d.join("other"));
         for x in [&recent, &mine, &other] {
