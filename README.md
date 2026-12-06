@@ -40,6 +40,8 @@ Some things are refused on purpose: drive roots, the Windows folder, Program Fil
 
 Download the setup file from the [Releases](https://github.com/Kraptor123/eraseium/releases) page. It installs for your user only, so no administrator rights are needed, and it can add the right-click entry.
 
+The newest build of every change is the "latest" pre-release on the same page. It passed the tests, but it is not a finished release.
+
 Or build it yourself, see below.
 
 ## Using it
