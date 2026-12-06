@@ -1,0 +1,5 @@
+# Raw image bytes are compiled into the programs: never convert line endings
+*.rgba binary
+*.ico binary
+*.png binary
+*.jpg binary

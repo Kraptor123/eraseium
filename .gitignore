@@ -1,0 +1,6 @@
+/target
+/installer/Output
+
+# Recovery test output and the photo the tests use (bring your own JPEG)
+/recovery-*.txt
+/tools/test.jpg
