@@ -99,8 +99,10 @@ pub fn retrim(dir: &Path) -> io::Result<String> {
     }
     let out = std::process::Command::new("defrag").arg(&drive).arg("/L").output()?;
     let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr)).trim().to_string();
-    // defrag can exit 0 while printing an error like "(0x89000024)", so check the text too
-    if out.status.success() && !text.contains("(0x") { Ok(text) } else { Err(io::Error::other(text.lines().next().unwrap_or("defrag failed").to_string())) }
+    // defrag can exit 0 while printing an error (with or without an "(0x..." code);
+    // a real retrim prints a 100% completion report across locales ("100%" or "%100").
+    let ok = out.status.success() && !text.contains("(0x") && text.contains("100") && text.contains('%');
+    if ok { Ok(text) } else { Err(io::Error::other(text.lines().next().unwrap_or("defrag failed").to_string())) }
 }
 
 #[cfg(test)]

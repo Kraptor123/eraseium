@@ -171,16 +171,21 @@ pub fn shred_file_cb(path: &Path, method: Method, on: &(dyn Fn(&Event) + Sync)) 
     // directory index and leave more name remnants.
     // One rename is enough to hide the name from a normal undelete.
     let len = path.file_name().map_or(8, name_len).max(1);
+    let mut rng = ChaCha8Rng::from_entropy();
     let mut tag = vec![0u8; len];
-    ChaCha8Rng::from_entropy().fill_bytes(&mut tag);
-    let name: String = tag.iter().map(|b| (b'a' + b % 26) as char).collect();
-    let renamed = path.with_file_name(name);
-    if renamed.exists() {
-        return fs::remove_file(path);
+    let mut renamed = None;
+    for _ in 0..8 {
+        rng.fill_bytes(&mut tag);
+        let name: String = tag.iter().map(|b| (b'a' + b % 26) as char).collect();
+        let cand = path.with_file_name(name);
+        if !cand.exists() {
+            renamed = Some(cand);
+            break;
+        }
     }
-    match fs::rename(path, &renamed) {
-        Ok(()) => fs::remove_file(renamed),
-        Err(_) => fs::remove_file(path),
+    match renamed.and_then(|r| fs::rename(path, &r).ok().map(|()| r)) {
+        Some(r) => fs::remove_file(r),
+        None => fs::remove_file(path),
     }
 }
 
