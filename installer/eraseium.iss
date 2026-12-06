@@ -2,7 +2,7 @@
 #define AppName "Eraseium"
 ; The release workflow passes /DAppVersion=<tag>; local builds use this one.
 #ifndef AppVersion
-  #define AppVersion "0.2.0"
+  #define AppVersion "0.2.1"
 #endif
 #define Bin "..\target\release"
 

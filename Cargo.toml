@@ -1,6 +1,6 @@
 [package]
 name = "eraseium"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 description = "Secure file shredder for Windows: overwrite and delete files, folders, free space and whole disks (NIST 800-88, DoD 5220.22-M, Gutmann and more)"
 license = "GPL-3.0-or-later"
